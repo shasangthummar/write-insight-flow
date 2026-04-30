@@ -1,0 +1,98 @@
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 222 47% 5%;
+    --foreground: 200 20% 92%;
+
+    --card: 222 40% 8%;
+    --card-foreground: 200 20% 92%;
+
+    --popover: 222 40% 8%;
+    --popover-foreground: 200 20% 92%;
+
+    --primary: 187 95% 55%;
+    --primary-foreground: 222 47% 5%;
+    --primary-glow: 187 100% 65%;
+
+    --secondary: 222 30% 14%;
+    --secondary-foreground: 200 20% 92%;
+
+    --muted: 222 25% 12%;
+    --muted-foreground: 215 16% 55%;
+
+    --accent: 142 70% 50%;
+    --accent-foreground: 222 47% 5%;
+
+    --destructive: 0 75% 55%;
+    --destructive-foreground: 200 20% 95%;
+
+    --border: 222 30% 16%;
+    --input: 222 30% 14%;
+    --ring: 187 95% 55%;
+
+    --radius: 0.625rem;
+
+    --canvas-bg: 222 45% 7%;
+    --canvas-grid: 222 30% 12%;
+    --ink: 187 100% 75%;
+
+    --glow-primary: 0 0 32px hsl(187 95% 55% / 0.35);
+    --glow-accent: 0 0 24px hsl(142 70% 50% / 0.35);
+
+    --gradient-bg: radial-gradient(ellipse at top, hsl(222 50% 9%) 0%, hsl(222 47% 5%) 60%);
+    --gradient-primary: linear-gradient(135deg, hsl(187 95% 55%), hsl(187 100% 65%));
+
+    --transition-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'JetBrains Mono', monospace;
+    background: var(--gradient-bg);
+    min-height: 100vh;
+  }
+  h1, h2, h3, .font-display {
+    font-family: 'Syne', sans-serif;
+    letter-spacing: -0.02em;
+  }
+}
+
+@layer utilities {
+  .text-glow {
+    text-shadow: 0 0 24px hsl(var(--primary) / 0.5);
+  }
+  .border-glow {
+    box-shadow: var(--glow-primary), inset 0 0 0 1px hsl(var(--primary) / 0.2);
+  }
+  .panel {
+    background: hsl(var(--card) / 0.6);
+    backdrop-filter: blur(12px);
+    border: 1px solid hsl(var(--border));
+  }
+  @keyframes saved-pop {
+    0%   { opacity: 0; transform: translateY(-4px) scale(0.96); }
+    20%  { opacity: 1; transform: translateY(0) scale(1); }
+    80%  { opacity: 1; transform: translateY(0) scale(1); }
+    100% { opacity: 0; transform: translateY(-4px) scale(0.98); }
+  }
+  .animate-saved {
+    animation: saved-pop 1.1s var(--transition-smooth) forwards;
+  }
+  @keyframes fade-in {
+    from { opacity: 0; transform: translateY(6px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .animate-fade-in {
+    animation: fade-in 0.35s var(--transition-smooth);
+  }
+}
